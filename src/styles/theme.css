@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --deep-pine: #12372A;
+    --forest-green: #1F5B45;
+    --himalayan-sky: #8CC9E8;
+    --glacier-blue: #DCEFF7;
+    --warm-sand: #F4E9D5;
+    --sunrise-saffron: #E6A84A;
+    --soft-mint: #D9EBDD;
+    --off-white: #FAF9F4;
+    --charcoal: #26332E;
+
+    --surface-canvas: #FAF9F4;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F4E9D5;
+    --border-hairline: #E2DDD0;
+    --text-primary: #26332E;
+    --text-secondary: #4D6159;
+  }
+
+  .dark {
+    --surface-canvas: #0D1915;
+    --surface-card: #13241E;
+    --surface-subtle: #1A3028;
+    --border-hairline: #27443A;
+    --text-primary: #ECF3EE;
+    --text-secondary: #A9C2B6;
+  }
+
+  html {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Noto Sans Devanagari", "Kohinoor Devanagari", Roboto, "Helvetica Neue", Arial, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #1F5B45;
+    outline-offset: 2px;
+  }
+
+  .dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #8CC9E8;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes sahyogBreathe {
+  0%, 100% {
+    transform: scale(0.84);
+    opacity: 0.72;
+  }
+  40% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1.12);
+    opacity: 0.96;
+  }
+}
+
+.animate-sahyog-breathe {
+  animation: sahyogBreathe 12s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sahyog-breathe {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
